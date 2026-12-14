@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Does My Phone Support ARCore? Range Gauge Requirements — Range Gauge Guide</title>
+  <meta name="description" content="Check whether your Android phone supports ARCore and depth sensing, install Google Play Services for AR, and fix Range Gauge&#x27;s &quot;ARCore not supported&quot; messages.">
+  <link rel="canonical" href="https://www.notechstudios.com/range-gauge-releases/guides/arcore-supported-phones/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Does My Phone Support ARCore? Range Gauge Requirements — Range Gauge Guide">
+  <meta property="og:description" content="Check whether your Android phone supports ARCore and depth sensing, install Google Play Services for AR, and fix Range Gauge&#x27;s &quot;ARCore not supported&quot; messages.">
+  <meta property="og:url" content="https://www.notechstudios.com/range-gauge-releases/guides/arcore-supported-phones/">
+  <meta property="og:image" content="https://www.notechstudios.com/range-gauge-releases/range_gauge_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Does My Phone Support ARCore? Range Gauge Requirements",
+      "description": "Check whether your Android phone supports ARCore and depth sensing, install Google Play Services for AR, and fix Range Gauge's \"ARCore not supported\" messages.",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Range Gauge",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/range-gauge-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/range-gauge-releases/guides/arcore-supported-phones/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Range Gauge",
+          "item": "https://www.notechstudios.com/range-gauge-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/range-gauge-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Does my phone support ARCore?"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/range-gauge-releases/">Range Gauge</a> › <a href="https://www.notechstudios.com/range-gauge-releases/guides/">Guides</a></nav>
+
+<header>
+  <img src="../../range_gauge_icon.png" alt="Range Gauge icon">
+  <div><a class="name" href="https://www.notechstudios.com/range-gauge-releases/">Range Gauge</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+
+<main>
+  <h1>Does My Phone Support ARCore?</h1>
+  <p class="lead">Range Gauge measures distance with ARCore, Google's augmented reality platform. Most recent mid-range and flagship Android phones support it, but not all. Here's how to check yours and fix the most common messages.</p>
+  <p class="meta">Updated December 13, 2026 · Range Gauge 1.0.0</p>
+
+  <h2>What Range Gauge needs</h2>
+  <ul>
+    <li><strong>Android 7.0 or later</strong></li>
+    <li><strong>A phone certified for ARCore</strong> by Google</li>
+    <li><strong>Google Play Services for AR</strong> (the ARCore app from Google), installed and up to date</li>
+    <li><strong>For the best measurements:</strong> ARCore <em>depth</em> support. Phones without it still work, but only measure distances to flat surfaces such as floors, tables and walls.</li>
+  </ul>
+
+  <h2>How to check your phone</h2>
+  <ol class="steps">
+    <li><strong>Look it up in Google's list.</strong> Google keeps the official <a href="https://developers.google.com/ar/devices">list of ARCore supported devices</a>, including which ones support depth.</li>
+    <li><strong>Check for Google Play Services for AR.</strong> Search for <em>Google Play Services for AR</em> in the Play Store. If it offers <span class="ui">Install</span> or <span class="ui">Update</span>, do that. If the Play Store says your device isn't compatible, your phone doesn't support ARCore.</li>
+    <li><strong>Or just try Range Gauge.</strong> It's free. When it opens, it checks ARCore by itself and tells you if something is missing.</li>
+  </ol>
+
+  <a class="cta" href="https://www.notechstudios.com/range-gauge-releases/">Get Range Gauge, free</a>
+
+  <h2>Messages you might see</h2>
+  <h3>"Install Google Play Services for AR"</h3>
+  <p>Your phone supports ARCore, but the ARCore app isn't installed yet. Install <em>Google Play Services for AR</em> from the Play Store, then open Range Gauge again.</p>
+  <h3>"ARCore not supported on this device"</h3>
+  <p>Google hasn't certified this phone for ARCore, so Range Gauge can't measure on it. Unfortunately there's no workaround: ARCore needs phone-specific camera calibration from Google.</p>
+  <h3>"AR unavailable" with a code</h3>
+  <p>Something else stopped ARCore from starting. Update <em>Google Play Services for AR</em>, restart the phone, and make sure no other app is using the camera.</p>
+
+  <h2>Phones without the Play Store</h2>
+  <p>ARCore is made by Google and installed through the Play Store. Phones without Google services, such as recent Huawei phones, can't run it, so Range Gauge won't work on them.</p>
+
+  <h2>Privacy</h2>
+  <p>Range Gauge has no internet access and saves nothing. It runs on Google Play Services for AR (ARCore), which is provided by Google LLC and governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. See our <a href="https://www.notechstudios.com/privacy/">privacy policy</a>.</p>
+
+  <h2>More Range Gauge guides</h2>
+  <ul>
+    <li><a href="../measure-distance/">How to Measure Distance with Your Phone&#x27;s Camera</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/range-gauge-releases/guides/">Range Gauge Help &amp; Guides</a>, or the full feature list in Range Gauge's <a href="https://www.notechstudios.com/range-gauge-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

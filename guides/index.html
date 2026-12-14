@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Range Gauge Help &amp; Guides — NoTech Studios</title>
+  <meta name="description" content="Guides for Range Gauge, the free Android distance measuring app: measure distance with your phone camera, and check ARCore support.">
+  <link rel="canonical" href="https://www.notechstudios.com/range-gauge-releases/guides/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Range Gauge Help &amp; Guides — NoTech Studios">
+  <meta property="og:description" content="Guides for Range Gauge, the free Android distance measuring app: measure distance with your phone camera, and check ARCore support.">
+  <meta property="og:url" content="https://www.notechstudios.com/range-gauge-releases/guides/">
+  <meta property="og:image" content="https://www.notechstudios.com/range-gauge-releases/range_gauge_icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Range Gauge",
+          "item": "https://www.notechstudios.com/range-gauge-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/range-gauge-releases/">Range Gauge</a> › Guides</nav>
+
+<header>
+  <img src="../range_gauge_icon.png" alt="Range Gauge icon">
+  <div><a class="name" href="https://www.notechstudios.com/range-gauge-releases/">Range Gauge</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+
+<main>
+  <h1>Range Gauge Help &amp; Guides</h1>
+  <p class="lead">Step-by-step help for measuring distance with Range Gauge.</p>
+
+  <ul class="guide-list">
+    <li><a href="measure-distance/"><strong>How to Measure Distance with Your Phone&#x27;s Camera</strong><span>Point your camera at anything and read the distance live, with tips for the most accurate readings.</span></a></li>
+    <li><a href="arcore-supported-phones/"><strong>Does My Phone Support ARCore? Range Gauge Requirements</strong><span>Check whether your phone works with Range Gauge, install Google Play Services for AR, and fix ARCore error messages.</span></a></li>
+  </ul>
+
+  <p>Looking for something else? See the full list of features in Range Gauge's <a href="https://www.notechstudios.com/range-gauge-releases/#technical-details">technical details</a>, or get in touch at <a href="mailto:notechstudios@gmail.com">notechstudios@gmail.com</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

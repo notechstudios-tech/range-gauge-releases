@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Measure Distance with Your Phone&#x27;s Camera — Range Gauge Guide</title>
+  <meta name="description" content="Measure the distance to any object with your Android phone&#x27;s camera using the free Range Gauge app and ARCore depth sensing. Step-by-step, with tips for accurate readings.">
+  <link rel="canonical" href="https://www.notechstudios.com/range-gauge-releases/guides/measure-distance/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Measure Distance with Your Phone&#x27;s Camera — Range Gauge Guide">
+  <meta property="og:description" content="Measure the distance to any object with your Android phone&#x27;s camera using the free Range Gauge app and ARCore depth sensing. Step-by-step, with tips for accurate readings.">
+  <meta property="og:url" content="https://www.notechstudios.com/range-gauge-releases/guides/measure-distance/">
+  <meta property="og:image" content="https://www.notechstudios.com/range-gauge-releases/range_gauge_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Measure Distance with Your Phone's Camera",
+      "description": "Measure the distance to any object with your Android phone's camera using the free Range Gauge app and ARCore depth sensing. Step-by-step, with tips for accurate readings.",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Range Gauge",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/range-gauge-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/range-gauge-releases/guides/measure-distance/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Range Gauge",
+          "item": "https://www.notechstudios.com/range-gauge-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/range-gauge-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Measure distance with your phone's camera"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/range-gauge-releases/">Range Gauge</a> › <a href="https://www.notechstudios.com/range-gauge-releases/guides/">Guides</a></nav>
+
+<header>
+  <img src="../../range_gauge_icon.png" alt="Range Gauge icon">
+  <div><a class="name" href="https://www.notechstudios.com/range-gauge-releases/">Range Gauge</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+
+<main>
+  <h1>How to Measure Distance with Your Phone's Camera</h1>
+  <p class="lead">Your Android phone can estimate how far away something is, just by looking at it. Range Gauge, a free app, uses Google's ARCore depth sensing to show the distance to whatever is in the centre of the screen, live.</p>
+  <p class="meta">Updated December 13, 2026 · Range Gauge 1.0.0</p>
+
+  <div class="box">
+    <p><strong>You'll need:</strong></p>
+    <ul>
+      <li>An Android phone with Android 7.0 or later that supports ARCore (<a href="../arcore-supported-phones/">check yours</a>)</li>
+      <li>Google Play Services for AR, which most supported phones already have</li>
+    </ul>
+  </div>
+
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li><strong>Install Range Gauge.</strong> It's free, with no ads. Download it from the <a href="https://www.notechstudios.com/range-gauge-releases/">Range Gauge page</a>, open the file and tap <span class="ui">Install</span>.</li>
+    <li><strong>Open it and allow the camera.</strong> Range Gauge only uses the camera to measure. It has no internet access, so nothing you point it at leaves your phone.</li>
+    <li><strong>Move the phone a little.</strong> Slowly move it side to side for a second or two. ARCore needs a bit of movement to understand the scene in 3D. Until then, the distance shows <span class="ui">-- m</span>.</li>
+    <li><strong>Aim the crosshair at your target.</strong> The distance to whatever is in the centre of the crosshair appears below it in metres, updating 10 times a second.</li>
+    <li><strong>Zoom in for far-away targets.</strong> Tap <span class="ui">+</span> to zoom up to 8×. Zoom only enlarges the picture to help you aim: the measurement always comes from the centre.</li>
+    <li><strong>In the dark,</strong> tap <span class="ui">NV</span> for night vision, a bright green view that makes the target easier to see. No flash is used.</li>
+  </ol>
+
+  <a class="cta" href="https://www.notechstudios.com/range-gauge-releases/">Get Range Gauge, free</a>
+
+  <h2>Tips for accurate readings</h2>
+  <ul>
+    <li><strong>Closer is more accurate.</strong> Readings are most reliable within a few metres to a few tens of metres. Far-away readings are estimates.</li>
+    <li><strong>Aim at surfaces with texture or detail</strong>, like walls with patterns, trees, stone or furniture. Plain white walls, glass, mirrors, water and the sky are hard for any camera to judge.</li>
+    <li><strong>Good light helps.</strong> In dim light, ARCore sees less detail. Night vision helps you see, but doesn't make the measurement more accurate.</li>
+    <li><strong>Hold still once aimed.</strong> The reading settles after a moment. Watch it for a second rather than trusting the first number.</li>
+    <li><strong>Different phones give different results.</strong> Phones with a dedicated depth sensor or better cameras usually measure more precisely.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <p>Range Gauge asks ARCore for a <strong>depth map</strong>: an estimate of how far away every point in the camera image is, built from the phone's movement and camera (and a depth sensor, on phones that have one). Range Gauge reads the depth at the centre of the image. On phones without depth support, it falls back to ARCore's surface detection, which measures the distance to flat surfaces like floors, tables and walls.</p>
+  <p>It's an estimate from a camera, not a laser. Use it for quick, everyday measurements, not where precision matters, such as construction, hunting or safety.</p>
+
+  <h2>Troubleshooting</h2>
+  <h3>The distance stays at "-- m"</h3>
+  <p>Move the phone slowly side to side and aim at something with detail. If it never changes, your phone may not support ARCore depth, so try aiming at a floor or table, which works with surface detection.</p>
+  <h3>"ARCore not supported" or "Install Google Play Services for AR"</h3>
+  <p>See <a href="../arcore-supported-phones/">does my phone support ARCore?</a></p>
+
+  <h2>More Range Gauge guides</h2>
+  <ul>
+    <li><a href="../arcore-supported-phones/">Does My Phone Support ARCore? Range Gauge Requirements</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/range-gauge-releases/guides/">Range Gauge Help &amp; Guides</a>, or the full feature list in Range Gauge's <a href="https://www.notechstudios.com/range-gauge-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

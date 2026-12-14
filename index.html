@@ -58,6 +58,15 @@
       "url": "https://www.notechstudios.com/"
     },
     "description": "A free Android app that measures distance using the phone camera and ARCore depth sensing. Features night vision mode and digital zoom.",
+    "featureList": [
+      "Measure distance with the phone camera",
+      "ARCore Depth API distance measurement",
+      "Live readout 10 times per second",
+      "Night vision mode",
+      "Digital zoom up to 8x",
+      "Portrait and landscape",
+      "No internet access, no ads"
+    ],
     "url": "https://www.notechstudios.com/range-gauge-releases/",
     "image": "https://www.notechstudios.com/range-gauge-releases/range_gauge_icon.png"
   }
@@ -73,6 +82,8 @@
     }
 
     .site-nav {
+      display: flex;
+      justify-content: space-between;
       padding: 12px 32px;
       border-bottom: 1px solid #1a1a1a;
     }
@@ -214,6 +225,55 @@
       .screenshot-grid { grid-template-columns: 1fr; }
     }
 
+    .specs {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .specs h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .specs-intro {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .specs h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 22px 0 8px;
+    }
+
+    .specs ul {
+      padding-left: 20px;
+      color: #aaa;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .specs li {
+      margin-bottom: 4px;
+    }
+
+    .specs a {
+      color: inherit;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #2ecc71;
+      text-decoration: none;
+    }
+
+    .card-link:hover { text-decoration: underline; }
+
     .install {
       max-width: 600px;
       margin: 0 auto;
@@ -275,6 +335,7 @@
 
 <nav class="site-nav">
   <a href="https://www.notechstudios.com/">&larr; All NoTech Studios apps</a>
+  <a href="https://www.notechstudios.com/range-gauge-releases/guides/">Help &amp; Guides</a>
 </nav>
 
 <header>
@@ -301,22 +362,34 @@
   <div class="feature">
     <div class="icon">&#127919;</div>
     <h3>Live Distance Readout</h3>
-    <p>ARCore depth sensing measures distance to the target in real time, updating 10 times per second.</p>
+    <p>Point at anything and see how far away it is, updated 10 times a second.</p>
+    <a class="card-link" href="https://www.notechstudios.com/range-gauge-releases/guides/measure-distance/">How to measure distance &rarr;</a>
   </div>
   <div class="feature">
     <div class="icon">&#128065;</div>
     <h3>Night Vision Mode</h3>
-    <p>GPU-accelerated green-tint night vision for low-light conditions — no flash required.</p>
+    <p>A green night-vision view helps you see your target in low light, with no flash needed.</p>
   </div>
   <div class="feature">
     <div class="icon">&#128269;</div>
     <h3>Digital Zoom</h3>
-    <p>Zoom from 1&times; to 8&times; with on-screen controls. Distance measurement always stays locked to center.</p>
+    <p>Zoom up to 8&times; to line up far-away targets. The distance always comes from the centre of the screen.</p>
   </div>
   <div class="feature">
     <div class="icon">&#127757;</div>
     <h3>Any Orientation</h3>
-    <p>Works in portrait or landscape. The UI adapts and ARCore stays in sync automatically.</p>
+    <p>Works in portrait or landscape, and adapts automatically.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128274;</div>
+    <h3>Private &amp; Offline</h3>
+    <p>Range Gauge has no internet access, so nothing you point the camera at ever leaves your phone.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128241;</div>
+    <h3>Works on Most Phones</h3>
+    <p>Runs on Android phones that support Google ARCore, which includes most recent mid-range and flagship models.</p>
+    <a class="card-link" href="https://www.notechstudios.com/range-gauge-releases/guides/arcore-supported-phones/">Check your phone &rarr;</a>
   </div>
 </section>
 
@@ -336,6 +409,51 @@
     <li>Open the downloaded APK file and tap <strong>Install</strong>.</li>
     <li>Launch <strong>Range Gauge</strong> and grant camera permission when prompted.</li>
   </ol>
+</section>
+
+<section class="specs" id="guides">
+  <h2>Help &amp; Guides</h2>
+  <ul>
+    <li><a href="https://www.notechstudios.com/range-gauge-releases/guides/measure-distance/">How to Measure Distance with Your Phone&#x27;s Camera</a></li>
+    <li><a href="https://www.notechstudios.com/range-gauge-releases/guides/arcore-supported-phones/">Does My Phone Support ARCore? Range Gauge Requirements</a></li>
+    <li><a href="https://www.notechstudios.com/range-gauge-releases/guides/">All Range Gauge guides</a></li>
+  </ul>
+</section>
+
+<section class="specs" id="technical-details">
+  <h2>Technical details</h2>
+  <p class="specs-intro">Everything Range Gauge does, for the curious.</p>
+  <h3>Measurement</h3>
+  <ul>
+    <li>Google ARCore Depth API: reads the raw depth at the centre of the camera image</li>
+    <li>Falls back to ARCore surface detection (floors, tables, walls) on phones without depth support</li>
+    <li>Updates 10 times per second; shown in metres with two decimals</li>
+    <li>Needs a moment of slow movement before the first reading, while ARCore maps the scene</li>
+  </ul>
+  <h3>Range and accuracy</h3>
+  <ul>
+    <li>ARCore reports depth up to about 65 metres</li>
+    <li>Most accurate at closer range; far readings are estimates</li>
+    <li>Accuracy depends on the phone (depth sensor, camera), lighting and how textured the target is</li>
+    <li>A camera estimate, not a laser rangefinder: not for construction, hunting or safety use</li>
+  </ul>
+  <h3>Zoom and view</h3>
+  <ul>
+    <li>Digital zoom from 1&times; to 8&times; in 0.5&times; steps; the measurement stays locked to the centre</li>
+    <li>Night vision: a GPU-rendered green, brightness-boosted view (not infrared, no flash)</li>
+    <li>Portrait and landscape, with the screen kept on while measuring</li>
+  </ul>
+  <h3>Requirements</h3>
+  <ul>
+    <li>Android 7.0 or later</li>
+    <li>A phone certified for ARCore, with Google Play Services for AR installed</li>
+    <li>ARCore depth support recommended for measuring anything other than flat surfaces</li>
+  </ul>
+  <h3>Privacy</h3>
+  <ul>
+    <li>Only permission: camera. No internet access, nothing saved, no ads, no tracking</li>
+    <li>Runs on Google Play Services for AR (ARCore), provided by Google LLC under the Google Privacy Policy. See our <a href="https://www.notechstudios.com/privacy/">privacy policy</a></li>
+  </ul>
 </section>
 
 <div class="support">
